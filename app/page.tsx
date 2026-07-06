@@ -1,6 +1,43 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+
+const careerStartDate = new Date(2022, 4, 1);
+
+function getExperienceDuration(from: Date, to = new Date()) {
+  const totalMonths = Math.max(
+    0,
+    (to.getFullYear() - from.getFullYear()) * 12 +
+      (to.getMonth() - from.getMonth()),
+  );
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const parts = [];
+
+  if (years > 0) {
+    parts.push(`${years} ${years === 1 ? "year" : "years"}`);
+  }
+
+  if (months > 0) {
+    parts.push(`${months} ${months === 1 ? "month" : "months"}`);
+  }
+
+  return parts.length > 0 ? parts.join(" and ") : "less than 1 month";
+}
+
+function subscribeToDateChange(onStoreChange: () => void) {
+  const intervalId = window.setInterval(onStoreChange, 60 * 60 * 1000);
+
+  return () => window.clearInterval(intervalId);
+}
+
+function getClientExperienceDuration() {
+  return getExperienceDuration(careerStartDate);
+}
+
+function getServerExperienceDuration() {
+  return "over 4 years";
+}
 
 const skills = [
   "React",
@@ -17,12 +54,6 @@ const skills = [
   "Apache",
   "CI/CD",
   "Domain & SSL",
-];
-
-const highlights = [
-  { value: "4+ yrs", label: "Professional experience" },
-  { value: "Full-stack", label: "React, Next.js, Node.js" },
-  { value: "Enterprise", label: "PEA, logistics, CMS, OPD" },
 ];
 
 const projects = [
@@ -115,6 +146,12 @@ const ventures = [
 ];
 
 export default function Home() {
+  const experienceDuration = useSyncExternalStore(
+    subscribeToDateChange,
+    getClientExperienceDuration,
+    getServerExperienceDuration,
+  );
+
   useEffect(() => {
     const items = document.querySelectorAll<HTMLElement>("[data-reveal]");
     const observer = new IntersectionObserver(
@@ -132,6 +169,12 @@ export default function Home() {
     items.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
   }, []);
+
+  const highlights = [
+    { value: experienceDuration, label: "Professional experience" },
+    { value: "Full-stack", label: "React, Next.js, Node.js" },
+    { value: "Enterprise", label: "PEA, logistics, CMS, OPD" },
+  ];
 
   return (
     <main>
@@ -154,9 +197,9 @@ export default function Home() {
           <p className="eyebrow animate-in">Full-stack Developer</p>
           <h1 className="animate-in delay-1">Aekarach Jomkhamsing</h1>
           <p className="hero-copy animate-in delay-2">
-            React and Next.js developer with 4 years and 5 months of experience
-            building logistics, marketplace, hospital, manufacturing, and
-            enterprise systems.
+            React and Next.js developer with {experienceDuration} of
+            experience building logistics, marketplace, hospital,
+            manufacturing, and enterprise systems.
           </p>
           <div className="hero-actions animate-in delay-3">
             <a className="button primary" href="#work">

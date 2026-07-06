@@ -271,7 +271,9 @@ h3 {
 .metric strong {
   display: block;
   color: var(--steel);
-  font-size: clamp(1.75rem, 3vw, 2.7rem);
+  font-size: clamp(1.25rem, 2vw, 1.9rem);
+  line-height: 1.14;
+  white-space: nowrap;
 }
 
 .metric span {
