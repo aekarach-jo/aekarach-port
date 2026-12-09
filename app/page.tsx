@@ -67,7 +67,6 @@ const projects = [
       { label: "tt-tradingsole", href: "https://uat.tt-tradingsole.com/" },
       { label: "cls-express", href: "https://uat.cls-express.com/" },
     ],
-    note: "Demo: admin@example.com / password",
   },
   {
     title: "Fillfin",
