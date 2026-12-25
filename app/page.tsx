@@ -109,8 +109,17 @@ const projects = [
 
 const experience = [
   {
+    company: "ELECTRONIC SHELL CO., LTD.",
+    duration: "September 2026 - Present",
+    role: "Project Manager & Full-stack Developer",
+    bullets: [
+      "Coordinate project delivery and collaborate with cross-functional teams.",
+      "Develop internal business applications with Vue 3, Nuxt, and PostgreSQL.",
+    ],
+  },
+  {
     company: "THE ISLAND DIGITAL SOLUTIONS CO., LTD.",
-    duration: "July 2025 - Present",
+    duration: "July 2025 - August 2026 | Remote (WFH)",
     role: "Web Developer (Next.js)",
     bullets: [
       "Analyze business requirements and convert them into functional specifications.",
@@ -119,7 +128,7 @@ const experience = [
   },
   {
     company: "TENSORBRICK TECHNOLOGY CO., LTD.",
-    duration: "January 2023 - June 2025",
+    duration: "January 2023 - June 2025 | Remote (WFH)",
     role: "React Developer",
     bullets: [
       "Implemented business applications across multiple systems.",
